@@ -54,14 +54,14 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:20px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:"Readex Pro",sans-serif;font-weight:600;font-size:17px;direction:ltr}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:"Readex Pro",sans-serif;font-weight:600;font-size:17px;direction:ltr}
 .logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--fg);color:var(--bg);font-weight:700;font-size:15px}
 .links{display:flex;gap:4px;margin-inline-start:auto}
 .links a{color:var(--fg);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
 .links a:hover{background:var(--sunk)}
 .lang{min-height:44px;padding:0 14px;border-radius:var(--rc);border:1px solid var(--line);background:none;cursor:pointer;font-size:15px}
 .nav .btn.go{min-height:44px;padding:0 16px}
-@media(max-width:960px){.links{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:1180px){.links{display:none}.lang{margin-inline-start:auto}}
 @media(max-width:420px){.logo span{display:none}}
 
 /* hero */
@@ -180,6 +180,7 @@ html[lang=en] .stage li em{direction:ltr}
 .app .body{display:grid;grid-template-columns:180px minmax(0,1fr)}
 @media(max-width:640px){.app .body{grid-template-columns:minmax(0,1fr)}.app aside{display:none}}
 .app aside{border-inline-end:1px solid var(--line);padding:14px;display:grid;gap:4px;align-content:start;font-size:14px}
+@media(max-width:640px){.app .body aside{display:none}}
 .app aside div{padding:8px 10px;border-radius:8px;color:var(--muted)}
 .app aside div.on{background:var(--sunk);color:var(--fg);font-weight:600}
 .app aside small{margin-top:10px;font-size:12px;color:var(--muted);padding-inline:10px}
@@ -216,6 +217,37 @@ html[lang=en] .stage li em{direction:ltr}
 .price .soon{font-size:12.5px;color:var(--muted);margin-top:auto}
 .quote{margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 24px;border-radius:var(--rk);background:var(--surface);border:1px solid var(--line)}
 
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+@media(max-width:960px){.pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pains{grid-template-columns:minmax(0,1fr)}}
+.pains div{border-top:1px solid var(--line);padding:20px 0 8px;display:grid;gap:8px;align-content:start}
+.pains h3{font-size:21px}
+.pains p{color:var(--muted);font-size:15.5px;line-height:1.65}
+.answer{margin-top:28px;font-family:var(--fh);font-size:clamp(20px,2.2vw,26px);font-weight:500;max-width:30em;line-height:1.45}
+/* goals */
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.goals{grid-template-columns:minmax(0,1fr)}}
+.goals button{display:grid;gap:4px;text-align:start;padding:18px 20px;border-radius:var(--rk);border:1px solid var(--line);background:var(--surface);cursor:pointer;min-height:96px;transition:border-color 140ms,transform 140ms var(--ease)}
+.goals button:hover{border-color:var(--fg);transform:translateY(-2px)}
+.goals b{font-family:var(--fh);font-weight:600;font-size:18px}
+.goals span{font-size:14.5px;color:var(--muted);line-height:1.55}
+.goals em{font-style:normal;font-size:13.5px;color:var(--link);font-weight:600;margin-top:6px}
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+.cmp th,.cmp td{padding:14px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.55}
+.cmp thead th{font-family:var(--fh);font-weight:600;font-size:16px;border-bottom:1px solid var(--fg)}
+.cmp tbody th{font-weight:600;width:18%}
+.cmp td{color:var(--muted)}
+.cmp .us{background:var(--surface);color:var(--fg);font-weight:500}
+.cmp thead .us{background:var(--fg);color:var(--bg);border-radius:12px 12px 0 0}
+@media(max-width:760px){.cmp{font-size:14px}.cmp thead{display:none}.cmp tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.cmp tbody th{width:auto;border:0;padding:4px 0 8px;font-family:var(--fh);font-size:17px}.cmp td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8.5em}.cmp td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--muted);font-weight:400}.cmp td.us{padding:8px 10px;padding-inline-start:calc(8.5em + 10px);border-radius:10px;margin-top:4px}}
+/* sticky mobile cta */
+.mcta{position:fixed;inset-inline:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none;gap:10px;transform:translateY(110%);transition:transform 240ms var(--ease)}
+.mcta .btn{flex:1}
+.mcta.on{transform:none}
+@media(max-width:700px){.mcta{display:flex}footer{padding-bottom:96px}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
 @media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
@@ -322,6 +354,14 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
  </div>
 </section>
 
+<section class="s" id="why" style="padding-top:clamp(24px,4vw,48px)">
+ <div class="wrap">
+  <div class="head"><h2 data-k="whyH"></h2><p data-k="whyP"></p></div>
+  <div class="pains" id="pains"></div>
+  <p class="answer" data-k="whyA"></p>
+ </div>
+</section>
+
 <section class="s deep" id="dna">
  <div class="wrap">
   <div class="head"><h2 data-k="dnaH"></h2><p data-k="dnaP"></p></div>
@@ -348,6 +388,13 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
  </div>
 </section>
 
+<section class="s" id="goals" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2 data-k="goalH"></h2><p data-k="goalP"></p></div>
+  <div class="goals" id="goalList"></div>
+ </div>
+</section>
+
 <section class="s" id="how" style="padding-top:0">
  <div class="wrap">
   <div class="head"><h2 data-k="howH"></h2><p data-k="howP"></p></div>
@@ -363,7 +410,14 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
  </div>
 </section>
 
-<section class="s" id="workspace">
+<section class="s" id="compare">
+ <div class="wrap">
+  <div class="head"><h2 data-k="cmpH"></h2><p data-k="cmpP"></p></div>
+  <table class="cmp" id="cmp"></table>
+ </div>
+</section>
+
+<section class="s" id="workspace" style="padding-top:0">
  <div class="wrap">
   <div class="head"><h2 data-k="wsH"></h2><p data-k="wsP"></p></div>
   <div class="ws">
@@ -412,6 +466,7 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
  </div>
 </section>
 </main>
+<div class="mcta" id="mcta"><button class="btn go" type="button" data-open-brief data-k="cta"></button><a class="btn" href="#top" data-k="finTry"></a></div>
 <footer><div class="wrap"><span>© <span id="yr"></span> oa creative studio</span><span data-k="foot"></span></div></footer>
 
 <dialog id="brief" aria-labelledby="bq">
@@ -427,8 +482,8 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
 {
 const T={
  cta:{ar:"ابدأ مشروعك",en:"Start a project"},
- nav:{ar:[["#dna","Brand DNA"],["#services","الخدمات"],["#how","كيف نعمل"],["#team","الفريق"],["#workspace","مساحة العمل"],["#pricing","الدفع"],["#faq","أسئلة"]],
-      en:[["#dna","Brand DNA"],["#services","Services"],["#how","How it works"],["#team","Team"],["#workspace","Workspace"],["#pricing","Payment"],["#faq","FAQ"]]},
+ nav:{ar:[["#dna","Brand DNA"],["#services","الخدمات"],["#how","كيف نعمل"],["#team","الفريق"],["#compare","المقارنة"],["#workspace","مساحة العمل"],["#pricing","الدفع"],["#faq","أسئلة"]],
+      en:[["#dna","Brand DNA"],["#services","Services"],["#how","How it works"],["#team","Team"],["#compare","Compare"],["#workspace","Workspace"],["#pricing","Payment"],["#faq","FAQ"]]},
  h1:{ar:["علامة واحدة.","منصة واحدة.","وكالة إبداعية كاملة."],en:["One Brand.","One Platform.","An Entire Creative Agency."]},
  lead:{ar:"اكتب اللي تحتاجه بكلامك. نحوّله لمهام ومخرجات واضحة، ينفذها فريق ذكاء اصطناعي يعرف علامتك ويتذكر تفضيلاتك، ويراجعها مدير إبداعي قبل ما توصلك.",
        en:"Describe what you need in plain words. We turn it into clear tasks and deliverables, produced by an AI team that knows your brand and remembers your preferences, and reviewed by a creative director before you see them."},
@@ -492,6 +547,21 @@ const T={
  wsList:{ar:"من مساحة عملك تقدر:",en:"From your workspace you can:"},
  feat:{ar:["تدير أكثر من علامة تجارية","تنشئ مشاريع وطلبات جديدة","تتابع مراحل التنفيذ","تعاين التصاميم والفيديوهات","تعلّق وتطلب تعديلات","تقارن الإصدارات","تعتمد المشاريع النهائية","تحمّل الملفات والمخرجات","تدير مكتبة أصولك البصرية","تتابع الاشتراكات والفواتير"],
    en:["Manage several brands","Create projects and requests","Track every stage","Preview designs and videos","Comment and request changes","Compare versions","Approve final work","Download files and deliverables","Manage your asset library","Track subscriptions and invoices"]},
+ whyH:{ar:"لما الشغل يكون أكبر من فريقك",en:"When the work outgrows your team"},
+ whyP:{ar:"أغلب الشركات تعرف إيش تبغى تسوي في التسويق. المشكلة في مين ينفّذ، وبأي سرعة، وبنفس الهوية كل مرة.",en:"Most companies know what they want to do in marketing. The problem is who makes it, how fast, and on-brand every time."},
+ pains:{ar:[["مصمم واحد ما يلحق","طلبات الحملات والمواسم أسرع من قدرة فريق صغير."],["كل تخصص براتب","مصمم وكاتب وموشن واستراتيجي: كل واحد توظيف مستقل."],["فريلانسرز متفرقين","كل شخص تشرح له علامتك من الصفر، والنتيجة ما تشبه بعضها."],["وكالة تقليدية بطيئة","اجتماعات وعروض أسعار وأسابيع قبل أول تصميم."]],
+   en:[["One designer can't keep up","Campaign and season requests outpace a small team."],["Every skill is a salary","Designer, writer, motion, strategist: each one a separate hire."],["Scattered freelancers","You explain your brand from scratch each time, and nothing matches."],["Slow traditional agencies","Meetings, quotes and weeks before the first design."]]},
+ whyA:{ar:"oa يجمع كل التخصصات في فريق واحد يتذكر علامتك، وشخص يراجع كل شي قبل ما يوصلك.",en:"oa puts every skill in one team that remembers your brand, with a person checking everything before it reaches you."},
+ goalH:{ar:"ابدأ من هدفك",en:"Start from your goal"},
+ goalP:{ar:"اختر موقف قريب منك، والمساعد يقسّمه لمخرجات فوراً. تقدر تعدّل الطلب قبل ما ترسله.",en:"Pick a situation close to yours and the assistant breaks it into deliverables. Edit the request before sending."},
+ goals:{ar:[["إطلاق منتج","حملة كاملة من الفكرة للفيديو.","أحتاج حملة لإطلاق منتج جديد خلال شهر: تصاميم سوشيال ميديا وفيديو إعلاني قصير ومحتوى للإطلاق."],["عرض موسمي","رمضان، اليوم الوطني، الجمعة البيضاء.","أحتاج تصاميم وستوريز وكابشن لعرض اليوم الوطني لمدة أسبوع على انستجرام وسناب."],["دخول سوق جديد","استراتيجية ورسائل تناسب الجمهور.","ندخل السوق السعودي لأول مرة ونحتاج استراتيجية تسويقية وتحليل منافسين وخطة محتوى لأول 3 شهور."],["هوية جديدة","شعار وألوان ودليل استخدام.","نفتح مقهى مختص جديد ونحتاج شعار وهوية بصرية كاملة وتصميم الأكواب والمنيو."],["محتوى شهري","بوستات وريلز بنفس الهوية كل شهر.","نحتاج محتوى شهري ثابت: 12 بوست و4 ريلز وكابشن بالعربي والإنجليزي."],["ملف الشركة","بروفايل وعرض تقديمي للمبيعات.","نحتاج بروفايل شركة بالعربي والإنجليزي وعرض تقديمي للمبيعات من 15 شريحة."]],
+   en:[["Product launch","A full campaign from idea to video.","I need a campaign to launch a new product within a month: social media designs, a short ad video and launch content."],["Seasonal offer","Ramadan, National Day, White Friday.","I need designs, stories and captions for a National Day offer, running one week on Instagram and Snapchat."],["Entering a new market","Strategy and messages that fit the audience.","We're entering Saudi Arabia for the first time and need a marketing strategy, competitor analysis and a 3-month content plan."],["A new identity","Logo, colours and usage guide.","We're opening a specialty café and need a logo, a full visual identity, cup designs and a menu."],["Monthly content","Posts and reels, on-brand every month.","We need steady monthly content: 12 posts, 4 reels and captions in Arabic and English."],["Company profile","Profile and a sales deck.","We need a company profile in Arabic and English and a 15-slide sales deck."]]},
+ goalGo:{ar:"جرّبه في المساعد",en:"Try it in the assistant"},
+ cmpH:{ar:"إيش الفرق؟",en:"How it compares"},
+ cmpP:{ar:"مقارنة عامة بين طرق إنتاج التسويق والتصميم. كل طريقة لها مكانها، وهذا مكاننا.",en:"A general comparison of ways to get marketing and design done. Each has its place; this is ours."},
+ cmpCols:{ar:["","فريق داخلي","فريلانسرز","وكالة تقليدية","oa"],en:["","In-house team","Freelancers","Traditional agency","oa"]},
+ cmpRows:{ar:[["البداية","أسابيع للتوظيف","أيام للبحث والاختيار","أسابيع للعقد والاجتماعات","من أول بريف"],["التخصصات","حسب حجم الفريق","شخص لكل تخصص","واسعة","كل التخصصات في مكان واحد"],["ذاكرة العلامة","عند الفريق، وتروح مع اللي يطلع","تضيع بين الأشخاص","عند فريق الحساب","Brand DNA محفوظ ويُقرأ في كل مشروع"],["مراجعة الجودة","داخلية","عليك أنت","مدير الحساب","فحص آلي ثم مدير إبداعي"],["الدفع","رواتب ثابتة","لكل مهمة","عقد شهري","لكل مشروع، وبعدها اشتراك أو رصيد"]],
+   en:[["Getting started","Weeks to hire","Days to search and pick","Weeks of contracts and meetings","From the first brief"],["Range of skills","Depends on team size","One person per skill","Wide","Every skill in one place"],["Brand memory","With the team, leaves when people leave","Lost between people","With the account team","Brand DNA, read on every project"],["Quality review","Internal","Up to you","Account manager","Automated checks, then a creative director"],["Payment","Fixed salaries","Per task","Monthly retainer","Per project, later subscription or credits"]]},
  prH:{ar:"ادفع بالطريقة اللي تناسبك",en:"Pay the way that suits you"},
  prP:{ar:"نبدأ بالدفع لكل مشروع. الاشتراكات والرصيد تُفتح بعدها.",en:"We start with pay-per-project. Subscriptions and credits open after that."},
  price:{ar:[["لكل خدمة","تدفع لكل طلب بعد ما تشوف عرض السعر.","متاح"],["اشتراك شهري","حجم شغل ثابت كل شهر بسعر معروف.","قريباً"],["نظام الرصيد","رصيد Credits تصرفه على أي خدمة.","قريباً"],["باقات تسويقية","حملة كاملة: تصميم وفيديو ومحتوى.","عند الطلب"],["للشركات والوكالات","حلول مخصصة وعدة علامات.","عند الطلب"]],
@@ -573,8 +643,11 @@ function render(){
  $("steps").innerHTML=t("steps").map(([a,b],i)=>`<li class="${i===2?"hl":""}"><div class="bar"><span style="width:${(i+1)*25}%"></span></div><h3>${a}</h3><p>${b}</p></li>`).join("");
  $("pipe").innerHTML=t("stages").map(([a,b],i)=>`<div class="stage"><header><h3>${a}</h3><span>${b}</span></header><ul>${TEAM[i].map(n=>`<li>${n}</li>`).join("")}</ul></div>`).join("")+
   `<div class="stage human"><header><h3>${t("humanT")}</h3></header><div class="who">${t("human")}</div><p>${t("humanP")}</p></div>`;
+ $("pains").innerHTML=t("pains").map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join("");
+ $("goalList").innerHTML=t("goals").map(([a,b],i)=>`<button type="button" data-goal="${i}"><b>${a}</b><span>${b}</span><em>${t("goalGo")} <span class="arr" aria-hidden="true" style="color:inherit;font-size:inherit">→</span></em></button>`).join("");
+ {const c=t("cmpCols");$("cmp").innerHTML=`<thead><tr>${c.map((x,i)=>`<th scope="col" class="${i===4?"us":""}">${x}</th>`).join("")}</tr></thead><tbody>${t("cmpRows").map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map((x,i)=>`<td class="${i===3?"us":""}" data-l="${c[i+1]}">${x}</td>`).join("")}</tr>`).join("")}</tbody>`}
  $("feat").innerHTML=t("feat").map(f=>`<li>${f}</li>`).join("");
- $("price").innerHTML=t("price").map(([a,b,c])=>`<div><h3>${a}</h3><p>${b}</p><span class="soon">${c}</span></div>`).join("");
+ $("price").innerHTML=t("price").map(([a,b,c],i)=>`<div><h3>${a}</h3><p>${b}</p><span class="soon">${c}</span>${i===0||i>2?`<button class="btn" type="button" data-open-brief style="min-height:44px;font-size:15px">${i===0?t("cta"):t("quoteB")}</button>`:""}</div>`).join("");
  $("faqs").innerHTML=t("faq").map(([q,a],i)=>`<details${i===0?" open":""}><summary>${q}</summary><p>${a}</p></details>`).join("");
  $("wsSide").innerHTML=t("side").map((s,i)=>`<div class="${i===0?"on":""}">${s}</div>`).join("")+`<small>${t("brands")}</small>`;
  $("aiState").innerHTML=`<span class="dot"></span>${sample?t("live"):t("demo")}`;
@@ -613,6 +686,8 @@ Request: """${text.slice(0,1200)}"""`;
   $("out").insertAdjacentHTML("afterbegin",`<p class="err" style="margin-bottom:10px">${t("reqFail")}</p>`);
  }
 }
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goal]");if(!g)return;$("reqIn").value=t("goals")[+g.dataset.goal][2];$("reqIn").dataset.touched=1;$("reqIn").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});analyze()});
+{const io=new IntersectionObserver(es=>{for(const x of es)$("mcta").classList.toggle("on",!x.isIntersecting)});io.observe(document.querySelector(".hero .acts"))}
 $("reqIn").addEventListener("input",e=>{e.target.dataset.touched=1});
 $("reqGo").addEventListener("click",analyze);
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;$("reqIn").value=b.textContent;$("reqIn").dataset.touched=1;analyze()});
