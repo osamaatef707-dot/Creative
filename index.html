@@ -238,9 +238,56 @@ details p{padding-bottom:20px;color:var(--muted);max-width:44em}
 footer{padding-block:36px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+/* clients */
+.clients{padding-block:clamp(28px,4vw,44px);border-block:1px solid var(--line)}
+.clients h2{font-family:var(--fb);font-size:15px;font-weight:500;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 36px;align-items:center}
+@media(max-width:960px){.cl{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 28px}}
+@media(max-width:600px){.cl{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px}}
+.cl li{display:grid;place-items:center;height:52px}
+.cl img{display:block;max-width:100%;max-height:52px;width:auto;height:auto;opacity:.78}
+@media(max-width:600px){.cl li,.cl img{height:auto;max-height:42px}.cl li{height:42px}}
+:root[data-theme=dark] .cl img,:root[data-theme=dark] .wlogo{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cl img,:root:not([data-theme=light]) .wlogo{filter:invert(1)}}
+
+/* work */
+.wf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.wf button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-size:15px}
+.wf button:hover{border-color:var(--cline)}
+.wf button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:28px 20px}
+@media(max-width:960px){.wg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.wg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
+.wc{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none;text-align:start;cursor:pointer;border-radius:var(--rk)}
+.wc.wide{grid-column:span 2}
+.wc .im{display:block;overflow:hidden;border-radius:var(--rk);background:var(--sunk);aspect-ratio:1}
+.wc.wide .im{aspect-ratio:auto;flex:1;position:relative}
+.wc.wide .im::before{content:"";display:block;padding-top:46%}
+.wc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease)}
+.wc.wide img{position:absolute;inset:0}
+.wc:hover img{transform:scale(1.03)}
+.wc b{display:block;font-family:var(--fh);font-weight:600;font-size:17px;line-height:1.4}
+.wc small{display:block;font-size:14px;color:var(--muted);line-height:1.5}
+.wc.cta .im{background:var(--lime);color:var(--carbon);display:flex;align-items:flex-end;padding:18px;font-family:var(--fh);font-weight:600;font-size:clamp(19px,2vw,25px);line-height:1.35}
+.wc.cta:hover .im{background:#b6e85a}
+.wmore{display:flex;justify-content:center;margin-top:36px}
+dialog.wd{width:min(1080px,100vw);height:min(900px,100dvh)}
+.wd .bb{padding:clamp(20px,4vw,40px)}
+.wd .wi{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 40px;align-items:center;margin-bottom:28px}
+@media(max-width:680px){.wd .wi{grid-template-columns:minmax(0,1fr)}}
+.wd .wi p{color:var(--muted);max-width:36em}
+.wlogo{max-width:190px;max-height:84px;justify-self:end}
+@media(max-width:680px){.wlogo{justify-self:start;max-height:56px;max-width:140px;grid-row:1}}
+.wp{columns:3;column-gap:14px}
+.wp.wide{columns:1}
+@media(max-width:760px){.wp{columns:2}}
+@media(max-width:480px){.wp{columns:1}}
+.wp img{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:18px;background:var(--sunk);break-inside:avoid}
+.wp.logos{columns:2}.wp.logos img{border-radius:10px}
+
 /* brief dialog */
 dialog{border:0;padding:0;width:min(720px,100vw);max-width:100vw;max-height:100dvh;height:min(760px,100dvh);border-radius:22px;background:var(--surface);color:var(--fg);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
-@media(max-width:600px){dialog{border-radius:0;height:100dvh;width:100vw}}
+@media(max-width:600px){dialog,dialog.wd{border-radius:0;height:100dvh;width:100vw}}
 dialog::backdrop{background:rgba(17,17,17,.55)}
 .bf{display:flex;flex-direction:column;height:100%}
 .bf .bh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -319,6 +366,22 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
    </div>
    <div class="out" id="out" aria-live="polite"></div>
   </div>
+ </div>
+</section>
+
+<section class="clients" id="clients">
+ <div class="wrap">
+  <h2 data-k="clH"></h2>
+  <ul class="cl" id="cl"></ul>
+ </div>
+</section>
+
+<section class="s" id="work">
+ <div class="wrap">
+  <div class="head"><h2 data-k="wkH"></h2><p data-k="wkP"></p></div>
+  <div class="wf" id="wf" role="group"></div>
+  <div class="wg" id="wg"></div>
+  <div class="wmore"><button class="btn" type="button" id="wm"></button></div>
  </div>
 </section>
 
@@ -423,12 +486,20 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
  </div>
 </dialog>
 
+<dialog class="wd" id="wd" aria-labelledby="wdT">
+ <div class="bf">
+  <div class="bh"><span class="tag" id="wdC"></span><button class="x" type="button" id="wdX">×</button></div>
+  <div class="bb" id="wdB"></div>
+  <div class="bft"><span class="sp"></span><button class="btn go" type="button" id="wdGo" data-k="wkSame"></button></div>
+ </div>
+</dialog>
+
 <script>
 {
 const T={
  cta:{ar:"ابدأ مشروعك",en:"Start a project"},
- nav:{ar:[["#dna","Brand DNA"],["#services","الخدمات"],["#how","كيف نعمل"],["#team","الفريق"],["#workspace","مساحة العمل"],["#pricing","الدفع"],["#faq","أسئلة"]],
-      en:[["#dna","Brand DNA"],["#services","Services"],["#how","How it works"],["#team","Team"],["#workspace","Workspace"],["#pricing","Payment"],["#faq","FAQ"]]},
+ nav:{ar:[["#work","أعمالنا"],["#dna","Brand DNA"],["#services","الخدمات"],["#how","كيف نعمل"],["#team","الفريق"],["#workspace","مساحة العمل"],["#pricing","الدفع"],["#faq","أسئلة"]],
+      en:[["#work","Work"],["#dna","Brand DNA"],["#services","Services"],["#how","How it works"],["#team","Team"],["#workspace","Workspace"],["#pricing","Payment"],["#faq","FAQ"]]},
  h1:{ar:["علامة واحدة.","منصة واحدة.","وكالة إبداعية كاملة."],en:["One Brand.","One Platform.","An Entire Creative Agency."]},
  lead:{ar:"اكتب اللي تحتاجه بكلامك. نحوّله لمهام ومخرجات واضحة، ينفذها فريق ذكاء اصطناعي يعرف علامتك ويتذكر تفضيلاتك، ويراجعها مدير إبداعي قبل ما توصلك.",
        en:"Describe what you need in plain words. We turn it into clear tasks and deliverables, produced by an AI team that knows your brand and remembers your preferences, and reviewed by a creative director before you see them."},
@@ -447,6 +518,14 @@ const T={
  days:{ar:"التكلفة والمدة: تظهر في عرض السعر قبل التأكيد",en:"Cost and timing: shown in your quote before you confirm"},
  toBrief:{ar:"حوّله لبريف",en:"Turn into a brief"},
  asks:{ar:"أسئلة سيسألك عنها الفريق:",en:"Questions the team will ask you:"},
+ clH:{ar:"علامات اشتغلنا معها",en:"Brands we have worked with"},
+ wkH:{ar:"أعمال نُفذت لعلامات حقيقية",en:"Work made for real brands"},
+ wkP:{ar:"مختارات من شغل أسامة عاطف، المصمم وراء الاستوديو، خلال أكثر من تسع سنوات مع علامات في السعودية ومصر وقطر وألمانيا.",
+   en:"Selected work by Osama Atef, the designer behind the studio, from over nine years with brands in Saudi Arabia, Egypt, Qatar and Germany."},
+ wkCat:{ar:{all:"الكل",social:"سوشيال ميديا",brand:"هوية وشعارات",layout:"تصميم معلومات"},en:{all:"All",social:"Social media",brand:"Branding and logos",layout:"Layout"}},
+ wkMore:{ar:"اعرض كل المشاريع",en:"Show all projects"},wkLess:{ar:"اعرض أقل",en:"Show less"},
+ wkNext:{ar:"مشروعك الجاي هنا",en:"Your project goes here"},
+ wkSame:{ar:"ابدأ مشروع مشابه",en:"Start a similar project"},
  dnaH:{ar:"تعرّفنا على علامتك مرة واحدة. ونتذكرها في كل مشروع.",en:"Tell us about your brand once. We remember it on every project."},
  dnaP:{ar:"من بريف تفاعلي وملفاتك، يبني الذكاء الاصطناعي Brand DNA: ذاكرة دائمة لعلامتك يرجع لها كل طلب تلقائياً، فما تعيد كتابة معلومات البراند كل مرة.",
    en:"From an interactive brief and your files, AI builds your Brand DNA: a permanent memory every request reads automatically, so you never re-type your brand details."},
@@ -539,6 +618,35 @@ const EX={
  en:{summary:"A two-week launch campaign in Saudi Arabia aimed at young people.",items:[["1","Campaign strategy and core message","Marketing Manager"],["3","Concepts to choose from: safe, strong, bold","Creative Director"],["12","Social media designs: posts and carousels","Graphic Designer"],["6","Launch and reminder stories","Graphic Designer"],["1","15-second ad video with a Reels cut","Video Director"],["14","Days of content and captions for a young audience","Copywriter"]],asks:["What is the exact launch date?","Do you have product photos, or should we create them with AI?","Which platforms matter most: TikTok, Snapchat, Instagram?"]}
 };
 
+/* past work: images live in assets/work/<id>/ as cover.webp and 01.webp, 02.webp… (px = size of each one) */
+const WORK=[
+ {"id":"al-nasser","c":"social","ar":"شركة الناصر","en":"Al Nasser","dar":"حملات إضاءة ومنزل ذكي في السعودية. المنتج هو البطل، والتصميم يوضح كيف تغيّر الإضاءة المدروسة مساحات البيت.","den":"Lighting and smart-home campaigns in Saudi Arabia. Product-led compositions show how thoughtful lighting transforms everyday spaces.","px":["591x740","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600"]},
+ {"id":"aggarly","c":"brand","ar":"Aggarly","en":"Aggarly","dar":"سوق عقاري يخدم قطر ومصر. هوية بصرية يقودها الأخضر، تشمل نظام الشعار والخطوط وتطبيقات العلامة والواجهات الرقمية.","den":"A real estate marketplace serving Qatar and Egypt. A green-led identity with a logo system, typography, brand applications and digital touchpoints.","px":["1400x716","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704"]},
+ {"id":"hissatech","c":"social","ar":"حصتك","en":"HissaTech","dar":"منصة سعودية للاستثمار العقاري. لغة بصرية خضراء مميزة تجمع بين الفرص العقارية والتوعية الاستثمارية وقصة العلامة.","den":"A Saudi real estate investment platform. A distinctive green visual language connects property opportunities, investment education and brand storytelling.","px":["1280x1600","1281x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600"]},
+ {"id":"jahez","c":"social","ar":"جاهز","en":"Jahez","dar":"تطبيق توصيل طلبات في السعودية. حملات جريئة وتصاميم عروض مصممة لقنوات السوشيال ميديا.","den":"An online order delivery app in Saudi Arabia. Bold campaign visuals and promotional compositions designed for social channels.","px":["1400x1400","1400x1394","954x1186","956x1186","952x1186"]},
+ {"id":"savvy","c":"social","ar":"سافي","en":"Savvy","dar":"شركة ألعاب ورياضات إلكترونية في السعودية. تصاميم غامرة بألوان نابضة من عالم الألعاب.","den":"A games and esports company in Saudi Arabia. Immersive, vibrant social visuals built around gaming.","px":["968x970","970x970","966x970","968x970","970x970","966x970"]},
+ {"id":"ninja","c":"social","ar":"نينجا","en":"Ninja","dar":"خدمة طلب طعام وتسوق إلكتروني في السعودية. حملات يقودها المنتج للأكل والبقالة والاحتياجات اليومية.","den":"An online food ordering and e-commerce service in Saudi Arabia. Product-led campaigns for food, groceries and everyday essentials.","px":["968x970","970x970","966x970","968x970","970x970","966x970","968x970","970x970","966x970"]},
+ {"id":"flyday","c":"social","ar":"فلاي دي","en":"Flyday","dar":"تطبيق حجز تذاكر سفر وفنادق في السعودية. حملات تقودها الوجهات وتصاميم عروض السفر.","den":"A travel tickets and hotel booking app in Saudi Arabia. Destination-led campaigns and promotional travel visuals.","px":["968x970","970x970","966x970","968x970","970x970","966x970"]},
+ {"id":"strichpunkt","c":"brand","ar":"Strichpunkt","en":"Strichpunkt","dar":"مطوّر مواقع وتطبيقات في ألمانيا. هوية بصرية كاملة من بناء الشعار والخطوط إلى المطبوعات والتطبيقات الرقمية.","den":"A web and app developer in Germany. A complete visual identity, from logo construction and typography to stationery and digital applications.","px":["1400x716","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704"]},
+ {"id":"hissatech-prime","c":"social","ar":"حصتك برايم","en":"HissaTech Prime","dar":"حملات استثمار عقاري بالكحلي والذهبي، تشرح التملك الكامل والفرص المختارة وإدارة الأصول.","den":"Real estate investment campaigns in navy and gold, covering full property ownership, curated opportunities and asset management.","px":["1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600","1280x1600"]},
+ {"id":"nami-pay","c":"social","ar":"نامي","en":"Nami Pay","dar":"تطبيق حلول وخدمات مالية في السعودية. تصاميم تحوّل مزايا الدفع لقصص واضحة محورها المنتج.","den":"A financial solutions and services app in Saudi Arabia. Visuals translate payment features into clear, product-focused stories.","px":["1400x1400","1400x1394","1400x1400","1400x1394"]},
+ {"id":"kafaa","c":"social","ar":"كفاءة المالية","en":"Kafa’a","dar":"شركة مالية في السعودية. محتوى عن الاستثمار ونمو الأعمال والتعريف بالخدمات.","den":"A financial company in Saudi Arabia. Social content built around finance, business growth and service communication.","px":["954x1186","956x1186","952x1186","954x1186","956x1186","952x1186"]},
+ {"id":"rascals","c":"brand","ar":"Rascals","en":"Rascals","dar":"متجر ملابس أطفال في مصر. هوية مرحة تشمل الشعار ودليل العلامة والمطبوعات والتغليف وملصقات الملابس.","den":"A children’s clothing store in Egypt. A playful identity spanning the logo, brand guidelines, stationery, packaging and apparel.","px":["1400x716","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704","1264x704"]},
+ {"id":"nayifat","c":"social","ar":"النايفات","en":"Al Nayifat","dar":"شركة تمويل في السعودية. حملات واضحة بألوان فاتحة لمنتجات وخدمات التمويل.","den":"A financial company in Saudi Arabia. Clear, light-toned campaign visuals for financing products and services.","px":["954x1186","956x1186","952x1186","954x1186","956x1186","952x1186"]},
+ {"id":"salamatak","c":"social","ar":"سلامتك","en":"Salamatak","dar":"برنامج موجّه للأسرة في السعودية. محتوى توعوي ملوّن بشخصيات مرسومة ومعلومات سهلة.","den":"A family-focused program in Saudi Arabia. Colourful educational content with illustrated characters and accessible information.","px":["954x1186","956x1186","952x1186","954x1186","956x1186","952x1186","954x1186","956x1186","952x1186"]},
+ {"id":"welayah","c":"social","ar":"الهيئة العامة للولاية","en":"Welayah","dar":"جهة حكومية في السعودية. معلومات للجمهور بلغة بصرية ثابتة من الأخضر والذهبي.","den":"A governmental organization in Saudi Arabia. Public information presented through a consistent green and gold visual language.","px":["968x970","970x970","966x970","968x970","970x970","966x970","968x970","970x970","966x970"]},
+ {"id":"pilgrim-experience","c":"layout","ar":"برنامج خدمة ضيوف الرحمن","en":"Pilgrim Experience Program","dar":"تواصل خدمات الحج في السعودية. تصاميم طويلة توازن بين الخط العربي والصورة وترتيب المعلومات.","den":"Hajj services communications in Saudi Arabia. Long-form layouts balance Arabic typography, imagery and information hierarchy.","px":["826x1584","860x1584","824x1584","826x1584","830x1584","824x1584"]},
+ {"id":"alinma-pay","c":"social","ar":"الإنماء باي","en":"Alinma Pay","dar":"تطبيق تحويل أموال في السعودية. تصاميم تبرز الخدمات المالية من خلال المنتج نفسه.","den":"A money transfer app in Saudi Arabia. Product-focused compositions that highlight financial services.","px":["968x970","970x970","966x970"]},
+ {"id":"selected-logos","c":"brand","ar":"شعارات مختارة","en":"Selected logos","dar":"مجموعة شعارات لأنشطة مختلفة، بين الرموز المميزة والشعارات الكتابية.","den":"A collection of logos across different industries, exploring distinctive symbols and wordmarks.","px":["345x130","385x130","330x130","290x130","345x170","385x170","330x170","290x170","345x185","385x185","330x185","290x185"]},
+ {"id":"moc-libraries","c":"social","ar":"مكتبات وزارة الثقافة","en":"MOC Libraries","dar":"جهة ثقافية في السعودية. تصاميم تحتفي بالقراءة والثقافة واللغة العربية.","den":"A cultural institution in Saudi Arabia. Social media communications celebrating reading, culture and the Arabic language.","px":["1400x1400","1400x1394"]},
+ {"id":"libraries-commission","c":"layout","ar":"هيئة المكتبات","en":"Libraries Commission","dar":"جهة وطنية للقراءة والثقافة في السعودية. تصاميم تحريرية تجمع الكتب والقصص الثقافية في شكل واحد متماسك.","den":"A national reading and culture organization in Saudi Arabia. Editorial layouts bring books and cultural stories into a cohesive format.","px":["826x1584","860x1584","824x1584"]},
+ {"id":"telecom-forum","c":"social","ar":"منتدى شركات الاتصالات","en":"Telecom Forum","dar":"منصة تعاون بين شركات الاتصالات السعودية. تصاميم للحوار والمشاركة في القطاع.","den":"A collaborative platform between Saudi telecom companies. Social communications for industry dialogue and participation.","px":["968x970","970x970","966x970"]},
+ {"id":"ntsc","c":"layout","ar":"المركز الوطني لسلامة النقل","en":"National Transport Safety Center","dar":"مشروع سلامة النقل في السعودية. تصاميم معلومات ترتب إرشادات السلامة بالخط والرسم.","den":"A transport safety project in Saudi Arabia. Information-led layouts present safety guidance through structured typography and illustration.","px":["826x1584","860x1584","824x1584"]},
+ {"id":"mk-dental","c":"social","ar":"عيادة مصطفى خضر للأسنان","en":"MK Dental Care House","dar":"عيادة أسنان في السعودية. تصاميم تعرّف بالعلاجات وخدمات العناية بالأسنان.","den":"A dental clinic in Saudi Arabia. Healthcare visuals presenting treatments and dental care services.","px":["968x970","970x970","966x970"]}
+];
+const CLIENTS=["al-nasser","jahez","savvy","ninja","hissatech","nayifat","alinma-pay","flyday","kafaa","nami-pay","aggarly","hissatech-prime","telecom-forum","salamatak","cultural-house","welayah","pilgrim-experience","ntsc","rascals","strichpunkt","mk-dental"];
+const LOGO={"moc-libraries":"cultural-house","libraries-commission":"cultural-house","selected-logos":""};
+
 const STEPS=[
  {id:"service",type:"multi",q:{ar:"إيش تحتاج؟",en:"What do you need?"},h:{ar:"اختر خدمة أو أكثر.",en:"Pick one or more."},opts:()=>SVC.map(s=>[s.id,{ar:s.ar,en:s.en}]),unsure:true},
  {id:"goal",type:"single",q:{ar:"إيش هدف المشروع؟",en:"What's the goal?"},h:{ar:"الهدف يحدد الفكرة والرسالة.",en:"The goal shapes the idea and message."},opts:()=>[["sales",{ar:"زيادة المبيعات",en:"More sales"}],["awareness",{ar:"التعريف بالعلامة",en:"Brand awareness"}],["launch",{ar:"إطلاق منتج",en:"Product launch"}],["offer",{ar:"عرض أو خصم",en:"An offer"}],["engage",{ar:"تفاعل الجمهور",en:"Engagement"}],["identity",{ar:"بناء هوية جديدة",en:"A new identity"}]],unsure:true},
@@ -569,6 +677,7 @@ function render(){
  $("fields").innerHTML=t("fields").map(f=>`<li>${f}</li>`).join("");
  $("p1").innerHTML=t("p1l").map(([a,b])=>`<li><i>${a}</i><span>${b}</span></li>`).join("");
  $("p5").innerHTML=t("p5l").map(([a,b])=>`<li><i>${a}</i><span>${b}</span></li>`).join("");
+ drawWork();if($("wd").open)drawProject();
  $("svc").innerHTML=SVC.map(s=>`<article><h3>${lang==="ar"?s.ar:s.en}${lang==="ar"?`<small>${s.en}</small>`:""}</h3><p>${lang==="ar"?s.dar:s.den}</p><button type="button" data-svc="${s.id}">${t("order")}</button></article>`).join("");
  $("steps").innerHTML=t("steps").map(([a,b],i)=>`<li class="${i===2?"hl":""}"><div class="bar"><span style="width:${(i+1)*25}%"></span></div><h3>${a}</h3><p>${b}</p></li>`).join("");
  $("pipe").innerHTML=t("stages").map(([a,b],i)=>`<div class="stage"><header><h3>${a}</h3><span>${b}</span></header><ul>${TEAM[i].map(n=>`<li>${n}</li>`).join("")}</ul></div>`).join("")+
@@ -582,6 +691,38 @@ function render(){
  if(lastOut)showOut(lastOut);else showOut({...EX[lang],demo:true});
  if($("brief").open)drawBrief();
 }
+
+/* past work */
+const wk={f:"all",all:false,id:null};
+const pad=n=>String(n).padStart(2,"0");
+const wname=w=>lang==="ar"?w.ar:w.en;
+const wcount=n=>lang==="en"?`${n} designs`:n===2?"تصميمان":n<=10?`${n} تصاميم`:`${n} تصميم`;
+function drawWork(){
+ const names={"cultural-house":{ar:"بيت الثقافة",en:"The Cultural House"}};
+ $("cl").innerHTML=CLIENTS.map(c=>`<li><img src="assets/clients/${c}.webp" alt="${esc(wname(names[c]||WORK.find(w=>w.id===c)))}" decoding="async"></li>`).join("");
+ const cats=t("wkCat");
+ $("wf").setAttribute("aria-label",t("wkH"));
+ $("wf").innerHTML=Object.keys(cats).map(k=>`<button type="button" data-f="${k}" aria-pressed="${wk.f===k}">${cats[k]}</button>`).join("");
+ const list=WORK.filter(w=>wk.f==="all"||w.c===wk.f),cut=wk.f==="all"&&!wk.all;
+ $("wg").innerHTML=(cut?list.slice(0,10):list).map(w=>`<button class="wc${w.c==="brand"?" wide":""}" type="button" data-w="${w.id}"><span class="im"><img src="assets/work/${w.id}/cover.webp" alt="" loading="lazy" decoding="async"></span><span><b>${esc(wname(w))}</b><small>${cats[w.c]} · ${wcount(w.px.length)}</small></span></button>`).join("")+
+  (cut?"":`<button class="wc cta" type="button" data-open-brief><span class="im">${t("wkNext")}</span><span><b>${t("cta")}</b></span></button>`);
+ $("wm").parentElement.hidden=wk.f!=="all";$("wm").parentElement.style.display=wk.f!=="all"?"none":"";
+ $("wm").textContent=wk.all?t("wkLess"):t("wkMore");
+}
+function drawProject(){
+ const w=WORK.find(x=>x.id===wk.id);if(!w)return;
+ const logo=LOGO[w.id]??w.id,logos=w.id==="selected-logos";
+ $("wdC").textContent=`${t("wkCat")[w.c]} · ${wcount(w.px.length)}`;
+ $("wdX").setAttribute("aria-label",t("close"));
+ $("wdB").innerHTML=`<div class="wi"><div><h2 id="wdT">${esc(wname(w))}</h2><p>${esc(lang==="ar"?w.dar:w.den)}</p></div>${logo?`<img class="wlogo" src="assets/clients/${logo}.webp" alt="">`:""}</div>`+
+  `<div class="wp${logos?" logos":w.c==="brand"?" wide":""}">${w.px.map((p,i)=>{const[a,b]=p.split("x");return`<img src="assets/work/${w.id}/${pad(i+1)}.webp" width="${a}" height="${b}" alt="${esc(wname(w))} ${i+1}" loading="lazy" decoding="async">`}).join("")}</div>`;
+}
+$("wf").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;wk.f=b.dataset.f;drawWork();$("wf").querySelector(`[data-f="${wk.f}"]`).focus()});
+$("wm").addEventListener("click",()=>{wk.all=!wk.all;drawWork();if(!wk.all)$("work").scrollIntoView()});
+$("wg").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;wk.id=b.dataset.w;drawProject();$("wd").showModal();$("wdB").scrollTop=0});
+$("wdX").addEventListener("click",()=>$("wd").close());
+$("wd").addEventListener("click",e=>{if(e.target===$("wd"))$("wd").close()});
+$("wdGo").addEventListener("click",()=>{const w=WORK.find(x=>x.id===wk.id);$("wd").close();openBrief(1,{social:"graphic",brand:"branding",layout:"graphic"}[w.c])});
 
 /* request bar */
 let lastOut=null,ctl=null;
