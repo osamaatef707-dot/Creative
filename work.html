@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سابقة الأعمال | oa creative studio</title>
+<meta name="description" content="سابقة أعمال oa creative studio: 23 مشروع سوشيال ميديا وهوية بصرية وشعارات وتصميم معلومات لعلامات في السعودية ومصر وقطر وألمانيا.">
+<link rel="canonical" href="https://osamaatef707-dot.github.io/Creative/work.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.html" aria-label="oa creative studio"><b>oa</b><span>creative studio</span></a>
+  <nav class="links" id="links"></nav>
+  <button class="lang" id="lang" type="button">English</button>
+  <a class="btn go" href="index.html#start" data-k="cta"></a>
+ </div>
+</header>
+
+<main>
+<section class="phead"><div class="wrap"><h1 data-k="h1"></h1><p data-k="lead"></p></div></section>
+
+<section class="pwork">
+ <div class="wrap">
+  <div class="wf" id="wf" role="group"></div>
+  <div class="wg" id="wg"></div>
+ </div>
+</section>
+
+<section class="clients">
+ <div class="wrap"><h2 id="clH"></h2><ul class="cl" id="cl"></ul></div>
+</section>
+
+<section class="s final">
+ <div class="wrap g">
+  <div><h2 data-k="finH"></h2><p data-k="finP"></p></div>
+  <div class="acts"><a class="btn go" href="index.html#start" data-k="cta"></a><a class="btn" href="index.html" data-k="home"></a></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> oa creative studio</span><span data-k="foot"></span></div></footer>
+
+<script src="assets/work.js"></script>
+<script>
+{
+const T={
+ title:{ar:"سابقة الأعمال | oa creative studio",en:"Portfolio | oa creative studio"},
+ nav:{ar:[["index.html","الرئيسية"],["index.html#services","الخدمات"],["index.html#how","كيف نعمل"],["index.html#pricing","الدفع"],["index.html#faq","أسئلة"]],en:[["index.html","Home"],["index.html#services","Services"],["index.html#how","How it works"],["index.html#pricing","Payment"],["index.html#faq","FAQ"]]},
+ cta:{ar:"ابدأ مشروعك",en:"Start a project"},
+ h1:{ar:"سابقة الأعمال",en:"Portfolio"},
+ lead:{ar:"شغل أسامة عاطف، المصمم وراء الاستوديو، خلال أكثر من تسع سنوات مع علامات في السعودية ومصر وقطر وألمانيا. افتح أي مشروع وشوف كل تصاميمه.",en:"Work by Osama Atef, the designer behind the studio, from over nine years with brands in Saudi Arabia, Egypt, Qatar and Germany. Open any project to see all its designs."},
+ finH:{ar:"عندك مشروع في بالك؟",en:"Have a project in mind?"},
+ finP:{ar:"ابدأ ببريف دقيقتين.",en:"Start with a two-minute brief."},
+ home:{ar:"الصفحة الرئيسية",en:"Home page"},
+ foot:{ar:"وكالة تسويق وإبداع مدعومة بالذكاء الاصطناعي",en:"AI-powered marketing and creative agency"}
+};
+let lang="ar";try{const l=localStorage.getItem("oa-lang");if(l==="en"||l==="ar")lang=l}catch(e){}
+const $=i=>document.getElementById(i);
+const work=OAWork({lang:()=>lang,links:true,start:s=>{location.href="index.html#start"+(s?"="+s:"")}});
+function render(){
+ const h=document.documentElement;h.lang=lang;h.dir=lang==="ar"?"rtl":"ltr";document.title=T.title[lang];
+ document.querySelectorAll("[data-k]").forEach(e=>{e.textContent=T[e.dataset.k][lang]});
+ $("lang").textContent=lang==="ar"?"English":"العربية";$("lang").lang=lang==="ar"?"en":"ar";
+ $("links").innerHTML=T.nav[lang].map(([u,l])=>`<a href="${u}">${l}</a>`).join("");
+ work.draw();
+}
+$("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("oa-lang",lang)}catch(e){}render()});
+$("yr").textContent=new Date().getFullYear();
+render();
+}
+</script>
+</body>
+</html>
